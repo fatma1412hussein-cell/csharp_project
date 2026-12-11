@@ -1,0 +1,107 @@
+<UserControl x:Class="KTSMS.App.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <!-- Title and Refresh button -->
+            <DockPanel Margin="0,0,0,6">
+                <Button x:Name="btnRefresh" DockPanel.Dock="Right" Content="Refresh" Style="{StaticResource PrimaryButton}"
+                        Margin="0" Click="btnRefresh_Click"/>
+                <TextBlock Text="DASHBOARD" Style="{StaticResource PageTitle}"/>
+            </DockPanel>
+            <TextBlock x:Name="txtLastRefreshed" Text="{Binding LastRefreshedText}" Foreground="{StaticResource MutedTextBrush}" Margin="0,0,0,14"/>
+
+            <!-- Mandatory figures -->
+            <TextBlock Text="SACCOs" Style="{StaticResource SectionTitle}"/>
+            <UniformGrid Columns="5">
+                <Border Style="{StaticResource StatCard}">
+                    <StackPanel>
+                        <TextBlock Text="Total SACCOs" Style="{StaticResource StatTitle}"/>
+                        <TextBlock x:Name="txtTotalSaccos" Text="{Binding Statistics.TotalSaccos, FallbackValue=-}" Style="{StaticResource StatValue}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource StatCard}">
+                    <StackPanel>
+                        <TextBlock Text="Matatu SACCOs" Style="{StaticResource StatTitle}"/>
+                        <TextBlock x:Name="txtMatatuSaccos" Text="{Binding Statistics.MatatuSaccos, FallbackValue=-}" Style="{StaticResource StatValue}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource StatCard}">
+                    <StackPanel>
+                        <TextBlock Text="Boda Boda SACCOs" Style="{StaticResource StatTitle}"/>
+                        <TextBlock x:Name="txtBodaBodaSaccos" Text="{Binding Statistics.BodaBodaSaccos, FallbackValue=-}" Style="{StaticResource StatValue}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource StatCard}">
+                    <StackPanel>
+                        <TextBlock Text="Active SACCOs" Style="{StaticResource StatTitle}"/>
+                        <TextBlock x:Name="txtActiveSaccos" Text="{Binding Statistics.ActiveSaccos, FallbackValue=-}" Style="{StaticResource StatValue}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource StatCard}">
+                    <StackPanel>
+                        <TextBlock Text="Inactive SACCOs" Style="{StaticResource StatTitle}"/>
+                        <TextBlock x:Name="txtInactiveSaccos" Text="{Binding Statistics.InactiveSaccos, FallbackValue=-}" Style="{StaticResource StatValue}"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <TextBlock Text="Vehicles and crew" Style="{StaticResource SectionTitle}" Margin="0,8,0,8"/>
+            <UniformGrid Columns="5">
+                <Border Style="{StaticResource StatCard}">
+                    <StackPanel>
+                        <TextBlock Text="Total vehicles" Style="{StaticResource StatTitle}"/>
+                        <TextBlock x:Name="txtTotalVehicles" Text="{Binding Statistics.TotalVehicles, FallbackValue=-}" Style="{StaticResource StatValue}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource StatCard}">
+                    <StackPanel>
+                        <TextBlock Text="Total crew members" Style="{StaticResource StatTitle}"/>
+                        <TextBlock x:Name="txtTotalCrew" Text="{Binding Statistics.TotalCrewMembers, FallbackValue=-}" Style="{StaticResource StatValue}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource StatCard}">
+                    <StackPanel>
+                        <TextBlock Text="Active vehicles with incomplete crew" Style="{StaticResource StatTitle}" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="txtIncompleteVehicles" Text="{Binding Statistics.IncompleteVehicles, FallbackValue=-}" Style="{StaticResource StatValue}" Foreground="{StaticResource DangerBrush}"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <TextBlock Text="Breakdown (all records, Active and Inactive)" Style="{StaticResource SectionTitle}" Margin="0,8,0,8"/>
+            <UniformGrid Columns="5">
+                <Border Style="{StaticResource StatCard}">
+                    <StackPanel>
+                        <TextBlock Text="Matatus" Style="{StaticResource StatTitle}"/>
+                        <TextBlock x:Name="txtMatatuVehicles" Text="{Binding Statistics.MatatuVehicles, FallbackValue=-}" Style="{StaticResource StatValue}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource StatCard}">
+                    <StackPanel>
+                        <TextBlock Text="Motorcycles" Style="{StaticResource StatTitle}"/>
+                        <TextBlock x:Name="txtMotorcycles" Text="{Binding Statistics.Motorcycles, FallbackValue=-}" Style="{StaticResource StatValue}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource StatCard}">
+                    <StackPanel>
+                        <TextBlock Text="Drivers" Style="{StaticResource StatTitle}"/>
+                        <TextBlock x:Name="txtDrivers" Text="{Binding Statistics.Drivers, FallbackValue=-}" Style="{StaticResource StatValue}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource StatCard}">
+                    <StackPanel>
+                        <TextBlock Text="Conductors" Style="{StaticResource StatTitle}"/>
+                        <TextBlock x:Name="txtConductors" Text="{Binding Statistics.Conductors, FallbackValue=-}" Style="{StaticResource StatValue}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource StatCard}">
+                    <StackPanel>
+                        <TextBlock Text="Riders" Style="{StaticResource StatTitle}"/>
+                        <TextBlock x:Name="txtRiders" Text="{Binding Statistics.Riders, FallbackValue=-}" Style="{StaticResource StatValue}"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

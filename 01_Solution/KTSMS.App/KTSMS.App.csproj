@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <!-- Every namespace a file uses is listed in its own using directives so that
+         the dependencies of each layer are visible when reading the code. -->
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>KTSMS.App</RootNamespace>
+    <AssemblyName>KTSMS</AssemblyName>
+    <!-- NFR-09: produce the XML documentation file and warn about any public member without it -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- ADO.NET provider for SQL Server (Section 9.5) -->
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- NFR-07: the connection string lives in this configuration file, copied next to the .exe -->
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
